@@ -1,12 +1,15 @@
-const directory = import.meta.env.BASE_URL + 'clownfish/lap/'
+const baseDirectory = import.meta.env.BASE_URL + 'clownfish/'
 
 export async function readPixels(
   file: string,
   signal: AbortSignal,
-  width?: number,
-  height?: number,
+  {
+    width,
+    height,
+    directory = 'lap',
+  }: { width?: number; height?: number; directory?: 'lap' | 'panorama' } = {},
 ) {
-  const response = await fetch(directory + file, { signal })
+  const response = await fetch(baseDirectory + directory + '/' + file, { signal })
   if (!response.ok) throw new Error(file)
   const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none' })
   const surface = document.createElement('canvas')

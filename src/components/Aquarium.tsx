@@ -1,12 +1,12 @@
 import type { Translation } from '../i18n/translations'
 import { useEffect, useRef, useState } from 'react'
 
-import { paintScenery } from '../aquarium/scenery'
 import { paintBetta } from '../aquarium/betta'
 
 import { rasterize } from '../aquarium/rasterize'
 import { readPixels } from '../aquarium/readPixels'
-const sourceColumns = 192
+const minimumColumns = 192
+const panoramaColumns = 640
 const rows = 64
 const cellWidth = 8
 const cellHeight = 12
@@ -35,7 +35,7 @@ function paintBubbles(scene: Uint8ClampedArray, columns: number, time: number) {
 export default function Aquarium({ text }: { text: Translation }) {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [columns, setColumns] = useState(sourceColumns)
+  const [columns, setColumns] = useState(minimumColumns)
 
   useEffect(() => {
     const lane = canvasRef.current?.parentElement
@@ -43,7 +43,10 @@ export default function Aquarium({ text }: { text: Translation }) {
     const observer = new ResizeObserver(([entry]) => {
       // Keep the reef at its original scale; wider screens reveal more water.
       setColumns(
-        Math.max(sourceColumns, Math.round(((entry.contentRect.width / 380) * 96) / 2) * 2),
+        Math.min(
+          panoramaColumns,
+          Math.max(minimumColumns, Math.round(((entry.contentRect.width / 380) * 96) / 2) * 2),
+        ),
       )
     })
     observer.observe(lane)
@@ -54,6 +57,8 @@ export default function Aquarium({ text }: { text: Translation }) {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d', { alpha: false })
     if (!ctx || !canvas) return
+    const sourceColumns = columns > minimumColumns ? panoramaColumns : minimumColumns
+    const directory = sourceColumns === panoramaColumns ? 'panorama' : 'lap'
     setStatus('loading')
     let hasRendered = false
     const stop = new AbortController()
@@ -72,7 +77,7 @@ export default function Aquarium({ text }: { text: Translation }) {
       if (performance.now() < (retryAfter.get(second) ?? 0)) return
       pending.add(second)
       try {
-        const pixels = await readPixels(second + '.png', stop.signal)
+        const pixels = await readPixels(second + '.png', stop.signal, { directory })
         if (stop.signal.aborted) return
         const expectedLength = sourceColumns * rows * fps * 4
         if (pixels.length !== expectedLength) throw new Error('Invalid aquarium frame page')
@@ -89,7 +94,7 @@ export default function Aquarium({ text }: { text: Translation }) {
 
     async function start() {
       const [atlas] = await Promise.all([
-        readPixels('glyphs.png', stop.signal, 96 * cellWidth, cellHeight),
+        readPixels('glyphs.png', stop.signal, { width: 96 * cellWidth, height: cellHeight }),
         preload(0),
       ])
       if (stop.signal.aborted || !ctx || !canvas) return
@@ -157,15 +162,11 @@ export default function Aquarium({ text }: { text: Translation }) {
         }
         if (page && frame !== painted) {
           scene.fill(0)
-          paintScenery(scene, columns, rows, frame / fps)
           const sourceFrame = (frame % fps) * sourceColumns * rows * 4
-          const border = (columns - sourceColumns) / 2
+          const sourceLeft = (sourceColumns - columns) / 2
           for (let row = 0; row < rows; row++) {
-            const source = sourceFrame + row * sourceColumns * 4
-            scene.set(
-              page.subarray(source, source + sourceColumns * 4),
-              (row * columns + border) * 4,
-            )
+            const source = sourceFrame + (row * sourceColumns + sourceLeft) * 4
+            scene.set(page.subarray(source, source + columns * 4), row * columns * 4)
           }
           paintBubbles(scene, columns, frame / fps)
           paintBetta(scene, columns, frame / fps)
