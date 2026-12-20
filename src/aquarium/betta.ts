@@ -67,6 +67,7 @@ export function paintBetta(grid: Uint8ClampedArray, columns: number, seconds: nu
   function plot(x: number, y: number, z: number, glyph: string, r: number, g: number, b: number) {
     const col = Math.round(cx + x * cos - z * sin)
     const row = Math.round(cy + y / 1.5)
+    if (col < 0 || col >= columns || row < 0 || row >= depth.length / columns) return
     const cell = row * columns + col
     const distance = z * cos + x * sin
     if (distance <= depth[cell]) return

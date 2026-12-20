@@ -54,16 +54,25 @@ export default function Aquarium({ text }: { text: Translation }) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const pages = new Map<number, Uint8ClampedArray>()
     const pending = new Set<number>()
+    const retryAfter = new Map<number, number>()
+    let removeListeners = () => {}
     let request = 0
 
     // Each PNG contains one second of character IDs and RGB565 ink colors.
     async function preload(second: number) {
-      if (pending.has(second) || pages.has(second)) return
+      if (stop.signal.aborted || pending.has(second) || pages.has(second)) return
+      if (performance.now() < (retryAfter.get(second) ?? 0)) return
       pending.add(second)
       try {
-        pages.set(second, await readPixels(second + '.png', stop.signal))
+        const pixels = await readPixels(second + '.png', stop.signal)
+        if (stop.signal.aborted) return
+        const expectedLength = sourceColumns * rows * fps * 4
+        if (pixels.length !== expectedLength) throw new Error('Invalid aquarium frame page')
+        pages.set(second, pixels)
+        retryAfter.delete(second)
       } catch {
-        // Keep the last rendered frame during a temporary network failure.
+        // Wait before retrying a failed download, keeping the last good frame.
+        retryAfter.set(second, performance.now() + 3000)
       } finally {
         pending.delete(second)
       }
@@ -81,7 +90,9 @@ export default function Aquarium({ text }: { text: Translation }) {
       const bloom = document.createElement('canvas')
       bloom.width = canvas.width / 4
       bloom.height = canvas.height / 4
-      const glow = bloom.getContext('2d')!
+      const bloomContext = bloom.getContext('2d')
+      if (!bloomContext) return
+      const glow = bloomContext
       const scene = new Uint8ClampedArray(rows * columns * 4)
       let elapsed = 0
       let lastTime = 0
@@ -92,7 +103,13 @@ export default function Aquarium({ text }: { text: Translation }) {
         const second = Math.floor(frame / fps)
         const page = pages.get(second)
         if (!page) void preload(second)
-        if (!motion.matches) void preload((second + 1) % seconds)
+        if (!motion.matches && !document.hidden) void preload((second + 1) % seconds)
+        // A sliding cache holds at most three decoded seconds, rather than the full lap.
+        for (const cachedSecond of pages.keys()) {
+          if (cachedSecond !== second && cachedSecond !== (second + 1) % seconds && cachedSecond !== (second + seconds - 1) % seconds) {
+            pages.delete(cachedSecond)
+          }
+        }
         if (page && frame !== painted) {
           scene.fill(0)
           paintScenery(scene, columns, rows, frame / fps)
@@ -136,12 +153,26 @@ export default function Aquarium({ text }: { text: Translation }) {
         }
         if (page && !motion.matches && !document.hidden && lastTime) elapsed += Math.min(now - lastTime, 100)
         lastTime = now
-        request = requestAnimationFrame(tick)
+        if (!document.hidden && !motion.matches) request = requestAnimationFrame(tick)
       }
-      request = requestAnimationFrame(tick)
+      function resume() {
+        cancelAnimationFrame(request)
+        lastTime = 0
+        if (!document.hidden) request = requestAnimationFrame(tick)
+      }
+      document.addEventListener('visibilitychange', resume)
+      motion.addEventListener('change', resume)
+      removeListeners = () => {
+        document.removeEventListener('visibilitychange', resume)
+        motion.removeEventListener('change', resume)
+      }
+      resume()
     }
-    void start().catch(() => {})
+    void start().catch((error: unknown) => {
+      if (!stop.signal.aborted) console.warn('Could not load the ASCII aquarium', error)
+    })
     return () => {
+      removeListeners()
       stop.abort()
       cancelAnimationFrame(request)
     }
