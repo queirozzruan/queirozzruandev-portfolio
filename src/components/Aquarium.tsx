@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { paintScenery } from '../aquarium/scenery'
 import { paintBetta } from '../aquarium/betta'
 
+import { rasterize } from '../aquarium/rasterize'
 import { readPixels } from '../aquarium/readPixels'
 const sourceColumns = 192
 const rows = 64
@@ -32,6 +33,7 @@ function paintBubbles(scene: Uint8ClampedArray, columns: number, time: number) {
 }
 
 export default function Aquarium({ text }: { text: Translation }) {
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [columns, setColumns] = useState(sourceColumns)
 
@@ -52,6 +54,8 @@ export default function Aquarium({ text }: { text: Translation }) {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d', { alpha: false })
     if (!ctx || !canvas) return
+    setStatus('loading')
+    let hasRendered = false
     const stop = new AbortController()
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const pages = new Map<number, Uint8ClampedArray>()
@@ -59,6 +63,8 @@ export default function Aquarium({ text }: { text: Translation }) {
     const retryAfter = new Map<number, number>()
     let removeListeners = () => {}
     let request = 0
+    let worker: Worker | undefined
+    let workerBusy = false
 
     // Each PNG contains one second of character IDs and RGB565 ink colors.
     async function preload(second: number) {
@@ -73,6 +79,7 @@ export default function Aquarium({ text }: { text: Translation }) {
         pages.set(second, pixels)
         retryAfter.delete(second)
       } catch {
+        if (!stop.signal.aborted && !hasRendered) setStatus('error')
         // Wait before retrying a failed download, keeping the last good frame.
         retryAfter.set(second, performance.now() + 3000)
       } finally {
@@ -95,6 +102,38 @@ export default function Aquarium({ text }: { text: Translation }) {
       const bloomContext = bloom.getContext('2d')
       if (!bloomContext) return
       const glow = bloomContext
+      if (typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined') {
+        worker = new Worker(new URL('../aquarium/render.worker.ts', import.meta.url), {
+          type: 'module',
+        })
+        worker.postMessage({
+          type: 'init',
+          atlas,
+          width: canvas.width,
+          height: canvas.height,
+          columns,
+        })
+        worker.onmessage = (event: MessageEvent<ImageBitmap>) => {
+          const bitmap = event.data
+          if (!stop.signal.aborted) {
+            ctx.drawImage(bitmap, 0, 0)
+            if (!hasRendered) {
+              hasRendered = true
+              setStatus('ready')
+            }
+          }
+          bitmap.close()
+          workerBusy = false
+        }
+        worker.onerror = (event) => {
+          event.preventDefault()
+          worker?.terminate()
+          worker = undefined
+          workerBusy = false
+          painted = -1
+          resume()
+        }
+      }
       const scene = new Uint8ClampedArray(rows * columns * 4)
       let elapsed = 0
       let lastTime = 0
@@ -130,34 +169,27 @@ export default function Aquarium({ text }: { text: Translation }) {
           }
           paintBubbles(scene, columns, frame / fps)
           paintBetta(scene, columns, frame / fps)
-          let offset = 0
-          for (let row = 0; row < rows; row++) {
-            for (let col = 0; col < columns; col++, offset += 4) {
-              const glyph = scene[offset]
-              const ink = scene[offset + 1] * 256 + scene[offset + 2]
-              const red = ((ink >> 11) * 255) / 31
-              const green = (((ink >> 5) & 63) * 255) / 63
-              const blue = ((ink & 31) * 255) / 31
-              for (let y = 0; y < cellHeight; y++) {
-                let dest = ((row * cellHeight + y) * output.width + col * cellWidth) * 4
-                let mask = (y * 96 + glyph) * cellWidth * 4
-                for (let x = 0; x < cellWidth; x++, dest += 4, mask += 4) {
-                  const light = atlas[mask] / 255
-                  pixels[dest] = red * light
-                  pixels[dest + 1] = green * light
-                  pixels[dest + 2] = blue * light
-                }
-              }
+          if (worker) {
+            if (!workerBusy) {
+              workerBusy = true
+              const copy = scene.slice()
+              worker.postMessage({ type: 'frame', scene: copy }, [copy.buffer])
             }
+          } else {
+            rasterize(scene, atlas, output, columns)
+            ctx.putImageData(output, 0, 0)
+            glow.drawImage(ctx.canvas, 0, 0, bloom.width, bloom.height)
+            ctx.save()
+            ctx.globalCompositeOperation = 'lighter'
+            ctx.globalAlpha = 0.65
+            ctx.filter = 'blur(4px)'
+            ctx.drawImage(bloom, 0, 0, output.width, output.height)
+            ctx.restore()
           }
-          ctx.putImageData(output, 0, 0)
-          glow.drawImage(ctx.canvas, 0, 0, bloom.width, bloom.height)
-          ctx.save()
-          ctx.globalCompositeOperation = 'lighter'
-          ctx.globalAlpha = 0.65
-          ctx.filter = 'blur(4px)'
-          ctx.drawImage(bloom, 0, 0, output.width, output.height)
-          ctx.restore()
+          if (!worker && !hasRendered) {
+            hasRendered = true
+            setStatus('ready')
+          }
           painted = frame
         }
         if (page && !motion.matches && !document.hidden && lastTime)
@@ -179,10 +211,14 @@ export default function Aquarium({ text }: { text: Translation }) {
       resume()
     }
     void start().catch((error: unknown) => {
-      if (!stop.signal.aborted) console.warn('Could not load the ASCII aquarium', error)
+      if (!stop.signal.aborted) {
+        setStatus('error')
+        console.warn('Could not load the ASCII aquarium', error)
+      }
     })
     return () => {
       removeListeners()
+      worker?.terminate()
       stop.abort()
       cancelAnimationFrame(request)
     }
@@ -190,7 +226,15 @@ export default function Aquarium({ text }: { text: Translation }) {
 
   return (
     <figure className="ascii-study">
-      <div className="swim-lane">
+      <div className="swim-lane" aria-busy={status === 'loading'}>
+        {status !== 'ready' && (
+          <div className="aquarium-loader" role="status">
+            <span className="loading-fish" aria-hidden="true">
+              &lt;°)))&gt;&lt;
+            </span>
+            <span>{status === 'error' ? text.aquariumError : text.aquariumLoading}</span>
+          </div>
+        )}
         <canvas
           ref={canvasRef}
           width={columns * cellWidth}

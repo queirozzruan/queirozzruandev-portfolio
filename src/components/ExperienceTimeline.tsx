@@ -36,8 +36,16 @@ export default function ExperienceTimeline({
     <div>
       <Timeline entries={text.experienceEntries.slice(0, 1)} />
       {text.experienceEntries.length > 1 && (
-        <div id="more-experiences" hidden={!expanded} className="expanded-items">
-          <Timeline entries={text.experienceEntries.slice(1)} />
+        <div
+          id="more-experiences"
+          data-expanded={expanded}
+          aria-hidden={!expanded}
+          inert={!expanded}
+          className="expanded-items"
+        >
+          <div className="expand-inner">
+            <Timeline entries={text.experienceEntries.slice(1)} />
+          </div>
         </div>
       )}
     </div>

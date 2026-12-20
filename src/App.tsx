@@ -9,8 +9,10 @@ import TechnologyLinks from './components/TechnologyLinks'
 import ContributionCalendar from './components/ContributionCalendar'
 import ProjectList from './components/ProjectList'
 import ExpandButton from './components/ExpandButton'
+import useSectionReveal from './hooks/useSectionReveal'
 
 function App() {
+  useSectionReveal()
   const [projectsExpanded, setProjectsExpanded] = useState(false)
   const [experienceExpanded, setExperienceExpanded] = useState(false)
   const [language, setLanguage] = useState<Language>(() => {

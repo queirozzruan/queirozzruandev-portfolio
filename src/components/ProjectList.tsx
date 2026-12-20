@@ -22,11 +22,19 @@ export default function ProjectList({ text, expanded }: { text: Translation; exp
         <Project key={project.url} project={project} />
       ))}
       {text.projectEntries.length > 1 && (
-        <div id="more-projects" hidden={!expanded} className="expanded-items">
-          <div className="project-list">
-            {text.projectEntries.slice(1).map((project) => (
-              <Project key={project.url} project={project} />
-            ))}
+        <div
+          id="more-projects"
+          data-expanded={expanded}
+          aria-hidden={!expanded}
+          inert={!expanded}
+          className="expanded-items"
+        >
+          <div className="expand-inner">
+            <div className="project-list">
+              {text.projectEntries.slice(1).map((project) => (
+                <Project key={project.url} project={project} />
+              ))}
+            </div>
           </div>
         </div>
       )}
