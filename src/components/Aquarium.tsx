@@ -35,14 +35,14 @@ function paintBubbles(scene: Uint8ClampedArray, columns: number, time: number) {
 export default function Aquarium({ text }: { text: Translation }) {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [columns, setColumns] = useState(minimumColumns)
+  const [measuredColumns, setMeasuredColumns] = useState<number | null>(null)
 
   useEffect(() => {
     const lane = canvasRef.current?.parentElement
     if (!lane) return
     const observer = new ResizeObserver(([entry]) => {
       // Keep the reef at its original scale; wider screens reveal more water.
-      setColumns(
+      setMeasuredColumns(
         Math.min(
           panoramaColumns,
           Math.max(minimumColumns, Math.round(((entry.contentRect.width / 380) * 96) / 2) * 2),
@@ -54,6 +54,8 @@ export default function Aquarium({ text }: { text: Translation }) {
   }, [])
 
   useEffect(() => {
+    if (measuredColumns === null) return
+    const columns = measuredColumns
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d', { alpha: false })
     if (!ctx || !canvas) return
@@ -71,13 +73,13 @@ export default function Aquarium({ text }: { text: Translation }) {
     let worker: Worker | undefined
     let workerBusy = false
 
-    // Each PNG contains one second of character IDs and RGB565 ink colors.
+    // Each lossless WebP contains one second of character IDs and RGB565 ink colors.
     async function preload(second: number) {
       if (stop.signal.aborted || pending.has(second) || pages.has(second)) return
       if (performance.now() < (retryAfter.get(second) ?? 0)) return
       pending.add(second)
       try {
-        const pixels = await readPixels(second + '.png', stop.signal, { directory })
+        const pixels = await readPixels(second + '.webp', stop.signal, { directory })
         if (stop.signal.aborted) return
         const expectedLength = sourceColumns * rows * fps * 4
         if (pixels.length !== expectedLength) throw new Error('Invalid aquarium frame page')
@@ -223,7 +225,7 @@ export default function Aquarium({ text }: { text: Translation }) {
       stop.abort()
       cancelAnimationFrame(request)
     }
-  }, [columns])
+  }, [measuredColumns])
 
   return (
     <figure className="ascii-study">
@@ -238,7 +240,7 @@ export default function Aquarium({ text }: { text: Translation }) {
         )}
         <canvas
           ref={canvasRef}
-          width={columns * cellWidth}
+          width={(measuredColumns ?? minimumColumns) * cellWidth}
           height={rows * cellHeight}
           role="img"
           aria-label={text.scene}

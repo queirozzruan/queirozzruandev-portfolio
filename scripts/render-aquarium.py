@@ -81,7 +81,7 @@ def main():
                     np.stack((chars, color >> 8, color & 255), axis=-1).astype("uint8")
                 )
             Image.fromarray(np.concatenate(frames)).save(
-                args.output / f"{second}.png", compress_level=6
+                args.output / f"{second}.webp", lossless=True, method=6
             )
             print(f"Rendered {second + 1}/{args.seconds}", flush=True)
 
