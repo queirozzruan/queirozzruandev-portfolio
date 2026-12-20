@@ -790,3 +790,27 @@ a:focus-visible {
   color: #929292;
   line-height: 1.8;
 }
+
+@media (min-width: 1920px) {
+  .site-header,
+  main > :not(.ascii-study),
+  .ascii-study figcaption {
+    width: min(100% - 64px, 1000px);
+  }
+  .intro-about p,
+  .subtitle,
+  .text-section p {
+    font-size: 15px;
+  }
+  h1 {
+    font-size: 64px;
+  }
+  .text-section {
+    grid-template-columns: 175px 1fr;
+  }
+}
+
+.swim-lane canvas {
+  max-width: 3066px;
+  margin-inline: auto;
+}
