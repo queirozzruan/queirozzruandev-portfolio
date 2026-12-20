@@ -1,3 +1,5 @@
+import type { TechnologyName } from '../technologies'
+
 export const translations = {
   'pt-BR': {
     navigation: 'Navegação principal',
@@ -17,9 +19,6 @@ export const translations = {
     personalText:
       'Fora do código, gosto de academia e videogames. Se quiser saber o que ando jogando, veja meu',
     stackTitle: 'Tech stack',
-    stackStart: 'Este site está sendo feito com',
-    and: 'e',
-    stackEnd: 'Vou listar aqui as outras ferramentas que fazem parte do meu trabalho.',
     showJourney: 'Ver trajetória',
     hideJourney: 'Recolher trajetória',
     experienceEntries: [
@@ -32,7 +31,13 @@ export const translations = {
           'Investigação de falhas em pagamentos, assinaturas e seguros, com análise de dados, logs, filas e reprocessamentos. Integrações com Intelbras, Educbank e Sabesp ParcelaMais.',
           'Correções de bugs, ajustes de regras de negócio e revisões de código, com trunk-based development, pull requests, releases e Kanban.',
         ],
-        technologies: ['TypeScript', 'Node.js', 'React', 'PostgreSQL', 'AWS Lambda'],
+        technologies: [
+          'TypeScript',
+          'Node.js',
+          'React',
+          'PostgreSQL',
+          'AWS Lambda',
+        ] satisfies TechnologyName[],
       },
       {
         organization: 'Pactus',
@@ -42,7 +47,7 @@ export const translations = {
           'Desenvolvimento do CISVALE, app de agendamento de consultas da rede pública na região do Maciço de Baturité, atendendo mais de 14 municípios.',
           'Colaboração em equipe com metodologias ágeis, no desenvolvimento do app e na integração com APIs.',
         ],
-        technologies: ['TypeScript', 'React Native', 'Expo', 'Node.js'],
+        technologies: ['TypeScript', 'React Native', 'Expo', 'Node.js'] satisfies TechnologyName[],
       },
       {
         organization: 'BabySteps',
@@ -52,14 +57,14 @@ export const translations = {
           'App de apoio aos cuidados com recém-nascidos e ao acompanhamento do desenvolvimento infantil, com chatbot baseado na caderneta oficial do bebê.',
           'Participação na arquitetura e no desenvolvimento completo do app com Flutter e Dart, implementação de funcionalidades e revisão de pull requests. Firebase como banco de dados.',
         ],
-        technologies: ['Flutter', 'Dart', 'Firebase'],
+        technologies: ['Flutter', 'Dart', 'Firebase'] satisfies TechnologyName[],
       },
       {
         organization: 'Sistemas de Informação',
         period: 'Jul 2023 a jul 2027 · conclusão prevista',
         role: 'Formação acadêmica em andamento',
         contributions: [],
-        technologies: [],
+        technologies: [] satisfies TechnologyName[],
       },
     ],
     findMe: 'Encontre-me em',
@@ -86,9 +91,6 @@ export const translations = {
     personalText:
       'Outside of coding, I enjoy the gym and video games. To see what I’m playing, visit my',
     stackTitle: 'Tech stack',
-    stackStart: 'This site is built with',
-    and: 'and',
-    stackEnd: 'I’ll list the other tools I use in my work here.',
     showJourney: 'View journey',
     hideJourney: 'Collapse journey',
     experienceEntries: [
@@ -101,7 +103,13 @@ export const translations = {
           'Investigating payment, subscription, and insurance issues through data, logs, queues, and reprocessing flows. Integrations with Intelbras, Educbank, and Sabesp ParcelaMais.',
           'Bug fixes, business rule updates, and code reviews using trunk-based development, pull requests, releases, and Kanban.',
         ],
-        technologies: ['TypeScript', 'Node.js', 'React', 'PostgreSQL', 'AWS Lambda'],
+        technologies: [
+          'TypeScript',
+          'Node.js',
+          'React',
+          'PostgreSQL',
+          'AWS Lambda',
+        ] satisfies TechnologyName[],
       },
       {
         organization: 'Pactus',
@@ -111,7 +119,7 @@ export const translations = {
           'Developed CISVALE, a public healthcare appointment booking app serving more than 14 municipalities in the Maciço de Baturité region.',
           'Collaborated with the team using agile methods to develop the app and integrate APIs.',
         ],
-        technologies: ['TypeScript', 'React Native', 'Expo', 'Node.js'],
+        technologies: ['TypeScript', 'React Native', 'Expo', 'Node.js'] satisfies TechnologyName[],
       },
       {
         organization: 'BabySteps',
@@ -121,14 +129,14 @@ export const translations = {
           'App supporting newborn care and child development tracking, with a chatbot based on the official child health handbook.',
           'Contributed to the architecture and full app development using Flutter and Dart, implementing features and reviewing pull requests. Used Firebase as the database.',
         ],
-        technologies: ['Flutter', 'Dart', 'Firebase'],
+        technologies: ['Flutter', 'Dart', 'Firebase'] satisfies TechnologyName[],
       },
       {
         organization: 'Information Systems',
         period: 'Jul 2023 to Jul 2027 · expected graduation',
         role: 'Ongoing university studies',
         contributions: [],
-        technologies: [],
+        technologies: [] satisfies TechnologyName[],
       },
     ],
     findMe: 'Find me on',

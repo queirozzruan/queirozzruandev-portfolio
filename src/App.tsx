@@ -5,6 +5,7 @@ import Aquarium from './components/Aquarium'
 import SocialLinks from './components/SocialLinks'
 import BackloggdLink from './components/BackloggdLink'
 import ExperienceTimeline from './components/ExperienceTimeline'
+import TechnologyLinks from './components/TechnologyLinks'
 
 function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -102,11 +103,9 @@ function App() {
 
         <section id="stack" className="text-section">
           <h2>{t.stackTitle}</h2>
-          <p>
-            {t.stackStart} <span className="highlight">React</span>,{' '}
-            <span className="highlight">TypeScript</span> {t.and}{' '}
-            <span className="highlight">Vite</span>. {t.stackEnd}
-          </p>
+          <TechnologyLinks
+            names={['TypeScript', 'Node.js', 'React', 'React Native', 'Flutter', 'PostgreSQL']}
+          />
         </section>
 
         <hr />

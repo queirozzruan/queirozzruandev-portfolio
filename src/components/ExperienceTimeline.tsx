@@ -1,3 +1,4 @@
+import TechnologyLinks from './TechnologyLinks'
 import type { Translation } from '../i18n/translations'
 
 export default function ExperienceTimeline({ text }: { text: Translation }) {
@@ -26,7 +27,7 @@ export default function ExperienceTimeline({ text }: { text: Translation }) {
                   ))}
                 </ul>
               )}
-              {entry.technologies.length > 0 && <p>{entry.technologies.join(' · ')}</p>}
+              {entry.technologies.length > 0 && <TechnologyLinks names={entry.technologies} />}
             </article>
           </li>
         ))}
