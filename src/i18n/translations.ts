@@ -57,7 +57,7 @@ export const translations = {
         role: 'Desenvolvimento fullstack',
         contributions: [
           'Desenvolvimento e manutenção de sistemas, integrações, dashboards e funcionalidades do portal.',
-          'Investigação de falhas em pagamentos, assinaturas e seguros, com análise de dados, logs, filas e reprocessamentos. Integrações com Intelbras, Educbank e Sabesp ParcelaMais.',
+          'Investigação de falhas em pagamentos, assinaturas e seguros, com análise de dados, logs, filas e reprocessamentos. Integrações com Intelbras, Educbank, Sabesp e Parcela Mais.',
           'Correções de bugs, ajustes de regras de negócio e revisões de código, com trunk-based development, pull requests, releases e Kanban.',
         ],
         technologies: [
@@ -161,7 +161,7 @@ export const translations = {
         role: 'Fullstack development',
         contributions: [
           'Building and maintaining systems, integrations, dashboards, and portal features.',
-          'Investigating payment, subscription, and insurance issues through data, logs, queues, and reprocessing flows. Integrations with Intelbras, Educbank, and Sabesp ParcelaMais.',
+          'Investigating payment, subscription, and insurance issues through data, logs, queues, and reprocessing flows. Integrations with Intelbras, Educbank, Sabesp, and Parcela Mais.',
           'Bug fixes, business rule updates, and code reviews using trunk-based development, pull requests, releases, and Kanban.',
         ],
         technologies: [
