@@ -135,7 +135,9 @@ function App() {
 
         <hr />
         <footer id="contato">
-          <span>{t.findMe}</span>
+          <span className="footer-credit">
+            © {new Date().getFullYear()} · {t.createdBy} queirozzruan
+          </span>
           <div className="footer-links">
             <SocialLinks label={t.findMe} />
             <a className="email-link" href="mailto:ruanqueirozdev@gmail.com">

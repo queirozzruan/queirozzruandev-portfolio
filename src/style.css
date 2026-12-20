@@ -785,3 +785,8 @@ a:focus-visible {
 .timeline-contributions li {
   font-size: 14px;
 }
+
+.footer-credit {
+  color: #929292;
+  line-height: 1.8;
+}
