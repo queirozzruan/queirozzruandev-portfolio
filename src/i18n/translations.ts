@@ -102,7 +102,7 @@ export const translations = {
     aquariumLoading: 'Preparando o aquário…',
     aquariumError: 'O aquário está demorando para carregar.',
     credit: 'ASCII Lab ↗',
-    title: 'Ruan Queiroz — Portfólio',
+    title: 'ruanqueiroz.dev',
     description: 'Portfólio de Ruan Queiroz, desenvolvedor fullstack e mobile.',
   },
   'en-US': {
@@ -206,7 +206,7 @@ export const translations = {
     aquariumLoading: 'Preparing the aquarium…',
     aquariumError: 'The aquarium is taking longer to load.',
     credit: 'ASCII Lab ↗',
-    title: 'Ruan Queiroz — Portfolio',
+    title: 'ruanqueiroz.dev',
     description: 'Ruan Queiroz’s portfolio, fullstack and mobile developer.',
   },
 }
