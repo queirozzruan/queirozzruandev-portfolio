@@ -8,8 +8,11 @@ import ExperienceTimeline from './components/ExperienceTimeline'
 import TechnologyLinks from './components/TechnologyLinks'
 import ContributionCalendar from './components/ContributionCalendar'
 import ProjectList from './components/ProjectList'
+import ExpandButton from './components/ExpandButton'
 
 function App() {
+  const [projectsExpanded, setProjectsExpanded] = useState(false)
+  const [experienceExpanded, setExperienceExpanded] = useState(false)
   const [language, setLanguage] = useState<Language>(() => {
     try {
       return localStorage.getItem('portfolio-language') === 'en-US' ? 'en-US' : 'pt-BR'
@@ -95,17 +98,35 @@ function App() {
           />
         </section>
 
-        <section id="projetos" className="text-section">
-          <h2>{t.projects}</h2>
+        <section id="projetos" className="text-section expandable-section">
+          <div className="section-heading">
+            <h2>{t.projects}</h2>
+            <ExpandButton
+              expanded={projectsExpanded}
+              onToggle={() => setProjectsExpanded(!projectsExpanded)}
+              controls="more-projects"
+              more={t.showMore}
+              less={t.showLess}
+            />
+          </div>
           <div>
-            <ProjectList text={t} />
+            <ProjectList text={t} expanded={projectsExpanded} />
             <ContributionCalendar text={t} language={language} />
           </div>
         </section>
 
-        <section id="experiencia" className="text-section">
-          <h2>{t.experience}</h2>
-          <ExperienceTimeline text={t} />
+        <section id="experiencia" className="text-section expandable-section">
+          <div className="section-heading">
+            <h2>{t.experience}</h2>
+            <ExpandButton
+              expanded={experienceExpanded}
+              onToggle={() => setExperienceExpanded(!experienceExpanded)}
+              controls="more-experiences"
+              more={t.showMore}
+              less={t.showLess}
+            />
+          </div>
+          <ExperienceTimeline text={t} expanded={experienceExpanded} />
         </section>
 
         <hr />

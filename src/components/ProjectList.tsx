@@ -1,6 +1,5 @@
 import type { Translation } from '../i18n/translations'
 import TechnologyLinks from './TechnologyLinks'
-import MoreDetails from './MoreDetails'
 
 function Project({ project }: { project: Translation['projectEntries'][number] }) {
   return (
@@ -16,20 +15,20 @@ function Project({ project }: { project: Translation['projectEntries'][number] }
   )
 }
 
-export default function ProjectList({ text }: { text: Translation }) {
+export default function ProjectList({ text, expanded }: { text: Translation; expanded: boolean }) {
   return (
     <>
       {text.projectEntries.slice(0, 1).map((project) => (
         <Project key={project.url} project={project} />
       ))}
       {text.projectEntries.length > 1 && (
-        <MoreDetails more={text.showMore} less={text.showLess}>
+        <div id="more-projects" hidden={!expanded} className="expanded-items">
           <div className="project-list">
             {text.projectEntries.slice(1).map((project) => (
               <Project key={project.url} project={project} />
             ))}
           </div>
-        </MoreDetails>
+        </div>
       )}
     </>
   )

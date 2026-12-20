@@ -19,7 +19,7 @@ export const translations = {
       {
         name: 'Portfólio pessoal',
         url: 'https://github.com/queirozzruan/queirozzruandev-portfolio',
-        description: 'Meu espaço na web para compartilhar projetos e um pouco sobre mim.',
+        description: 'Este portfólio, onde compartilho meus projetos e um pouco sobre mim.',
         tools: ['React', 'TypeScript'] satisfies TechnologyName[],
       },
       {
@@ -119,7 +119,7 @@ export const translations = {
       {
         name: 'Personal portfolio',
         url: 'https://github.com/queirozzruan/queirozzruandev-portfolio',
-        description: 'My space on the web to share projects and a little about myself.',
+        description: 'This portfolio, where I share my projects and a little about myself.',
         tools: ['React', 'TypeScript'] satisfies TechnologyName[],
       },
       {

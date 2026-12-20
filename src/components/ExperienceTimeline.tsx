@@ -1,5 +1,4 @@
 import TechnologyLinks from './TechnologyLinks'
-import MoreDetails from './MoreDetails'
 import type { Translation } from '../i18n/translations'
 
 function Timeline({ entries }: { entries: Translation['experienceEntries'] }) {
@@ -26,14 +25,20 @@ function Timeline({ entries }: { entries: Translation['experienceEntries'] }) {
   )
 }
 
-export default function ExperienceTimeline({ text }: { text: Translation }) {
+export default function ExperienceTimeline({
+  text,
+  expanded,
+}: {
+  text: Translation
+  expanded: boolean
+}) {
   return (
     <div>
       <Timeline entries={text.experienceEntries.slice(0, 1)} />
       {text.experienceEntries.length > 1 && (
-        <MoreDetails more={text.showMore} less={text.showLess}>
+        <div id="more-experiences" hidden={!expanded} className="expanded-items">
           <Timeline entries={text.experienceEntries.slice(1)} />
-        </MoreDetails>
+        </div>
       )}
     </div>
   )
