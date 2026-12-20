@@ -1,16 +1,16 @@
-# Portfólio de Ruan Queiroz
+# Ruan Queiroz's Portfolio
 
-Portfólio bilíngue em React, TypeScript e Vite, com aquário ASCII em Canvas.
-Os textos de apresentação e experiência ainda estão em construção.
+A personal portfolio built with React, TypeScript, and Vite, featuring an ASCII aquarium rendered on Canvas.
+Introduction and experience content is still a work in progress.
 
-## Desenvolvimento
+## Development
 
 ```bash
 npm ci
 npm run dev
 ```
 
-## Verificação e build
+## Checks and build
 
 ```bash
 npm run typecheck
@@ -18,45 +18,46 @@ npm run format:check
 npm run build
 ```
 
-Os arquivos de produção são gerados em `dist/`. Use `npm run preview` para visualizá-los.
+Production files are generated in `dist/`. Run `npm run preview` to preview the build locally.
 
-## Arte ASCII
+## ASCII art
 
-A cena do peixe-palhaço é derivada do [ASCII Lab, de Aleksandr Sapozhkov](https://github.com/sapozhkov/ascii-lab-public/tree/main/01-clownfish),
-sob licença MIT, preservada em `public/clownfish/LICENSE.txt`.
-Os PNGs de `public/clownfish/lap/` armazenam os caracteres e suas cores para cada segundo da animação.
-O betta é desenhado em TypeScript. O panorama usa o renderizador do ASCII Lab, ampliado com anêmonas, rochas e corais que compartilham a mesma câmera. Em telas pequenas, o site usa os quadros menores de lap/.
+The clownfish scene is adapted from [ASCII Lab by Aleksandr Sapozhkov](https://github.com/sapozhkov/ascii-lab-public/tree/main/01-clownfish),
+under the MIT license preserved in `public/clownfish/LICENSE.txt`.
+Lossless WebP files in `public/clownfish/lap/` and `public/clownfish/panorama/` store character and color data for each second of animation. The browser decodes these data pages and draws them on Canvas.
+The betta is drawn in TypeScript. The panorama extends the ASCII Lab renderer with anemones, rocks, and corals that share the same camera. Smaller screens use the smaller frames in `lap/`.
 
-## Organização
+## Project structure
 
-- `src/components/` — interface e ciclo de vida do aquário.
-- `src/aquarium/` — desenho dos peixes, cenário e leitura dos quadros.
-- `src/i18n/` — textos em português brasileiro e inglês americano.
-- `src/style.css` — estilos responsivos.
+- `src/components/` — UI and aquarium lifecycle.
+- `src/aquarium/` — fish rendering, scenery, and frame decoding.
+- `src/i18n/` — interface translations.
+- `src/style.css` — responsive styles.
 
-Use `npm run format` para aplicar a formatação do Prettier.
+Run `npm run format` to apply Prettier formatting.
 
-## Desenvolvimento e commits
+## Workflow and commits
 
-O projeto segue trunk-based development, com a `main` sempre funcional.
-Faça mudanças pequenas, valide-as e use Conventional Commits, como
-`feat: adicionar projeto`, `fix: corrigir navegacao` e `refactor: organizar componente`.
+This project follows trunk-based development, keeping `main` functional.
+Keep changes small, validate them, and use Conventional Commits, such as
+`feat: add project`, `fix: correct navigation`, and `refactor: organize component`.
 
-## Contribuições do GitHub
+## GitHub contributions
 
-O calendário busca os últimos 12 meses na API pública
+The calendar fetches the last 12 months of activity from the public
 [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api).
-Atualiza ao abrir o site, a cada cinco minutos com a aba visível e ao retornar à aba.
-O provedor pode manter dados em cache por até uma hora. Nenhum token é enviado ao navegador.
+It refreshes when the site opens, every five minutes while the tab is visible, and when returning to the tab.
+The provider may cache data for up to one hour. No token is sent to the browser.
 
-## Regenerar o panorama
+## Regenerating the panorama
 
-O script usa uma revisão fixa do renderizador original e mantém os créditos e a licença MIT.
-Com Python, uv, curl e uma fonte monoespaçada TTF disponíveis, execute:
+The script uses a pinned revision of the original renderer and preserves its attribution and MIT license.
+With Python, uv, curl, and a monospace TTF font available, run:
 
 ```bash
-uv run --with numpy --with pillow python scripts/render-aquarium.py --font /caminho/para/fonte.ttf --output /tmp/aquarium-panorama
+uv run --with numpy --with pillow python scripts/render-aquarium.py --font /path/to/font.ttf --output /tmp/aquarium-panorama
 ```
 
-Após conferir os quadros, copie os arquivos numerados para `public/clownfish/panorama/`.
-São 22 segundos a 30 quadros por segundo, com 640 colunas, usando o mesmo zoom e projeção em toda a cena.
+After checking the frames, copy the numbered files to `public/clownfish/panorama/`.
+The animation contains 22 seconds at 30 frames per second, with 640 columns and consistent zoom and projection throughout the scene.
+The character atlas remains in PNG format. Lossless WebP compression preserves character IDs and RGB565 color values.
