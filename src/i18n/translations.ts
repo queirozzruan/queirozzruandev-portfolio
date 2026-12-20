@@ -40,13 +40,13 @@ export const translations = {
     less: 'Menos',
     more: 'Mais',
     viewGitHub: 'Ver no GitHub',
-    hello: 'Olá, eu sou',
+    hello: 'Bem-vindo! Me chamo',
     role: 'Desenvolvedor fullstack e mobile.',
     aboutTitle: 'Sobre mim',
     aboutText:
       'Gosto de explorar a criatividade e transformar ideias em apps que resolvem problemas reais, inclusive os meus.',
     personalText:
-      'Fora do código, gosto de academia e videogames. Se quiser saber o que ando jogando, veja meu',
+      'Fora do código, gosto de musculação e videogames. Se quiser saber o que ando jogando, veja meu',
     stackTitle: 'Tecnologias e ferramentas',
     showMore: 'Ver mais',
     showLess: 'Ver menos',
@@ -144,13 +144,13 @@ export const translations = {
     less: 'Less',
     more: 'More',
     viewGitHub: 'View on GitHub',
-    hello: 'Hi, I’m',
+    hello: 'Welcome! I’m',
     role: 'Fullstack & mobile developer.',
     aboutTitle: 'About me',
     aboutText:
       'I enjoy exploring my creativity and turning ideas into apps that solve real problems, including my own.',
     personalText:
-      'Outside of coding, I enjoy the gym and video games. To see what I’m playing, visit my',
+      'Outside of coding, I enjoy weight training and video games. To see what I’m playing, visit my',
     stackTitle: 'Technologies & tools',
     showMore: 'See more',
     showLess: 'See less',
