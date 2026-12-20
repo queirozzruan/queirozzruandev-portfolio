@@ -16,7 +16,7 @@ export const technologies = {
     docs: 'https://www.postgresql.org/docs/',
   },
   'AWS Lambda': {
-    icon: 'logos-aws-lambda.svg',
+    icon: 'aws-lambda.svg',
     docs: 'https://docs.aws.amazon.com/lambda/',
   },
   'React Native': {
