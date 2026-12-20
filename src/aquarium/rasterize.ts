@@ -3,6 +3,7 @@ export function rasterize(
   atlas: Uint8ClampedArray,
   output: ImageData,
   columns: number,
+  previousScene?: Uint8ClampedArray,
 ) {
   const rows = 64
   const cellWidth = 8
@@ -11,6 +12,14 @@ export function rasterize(
   let offset = 0
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++, offset += 4) {
+      // The output retains unchanged tiles, including the large areas of open water.
+      if (
+        previousScene &&
+        scene[offset] === previousScene[offset] &&
+        scene[offset + 1] === previousScene[offset + 1] &&
+        scene[offset + 2] === previousScene[offset + 2]
+      )
+        continue
       const glyph = scene[offset]
       const ink = scene[offset + 1] * 256 + scene[offset + 2]
       const red = ((ink >> 11) * 255) / 31
@@ -28,4 +37,5 @@ export function rasterize(
       }
     }
   }
+  previousScene?.set(scene)
 }

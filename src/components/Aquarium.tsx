@@ -41,11 +41,13 @@ export default function Aquarium({ text }: { text: Translation }) {
     const lane = canvasRef.current?.parentElement
     if (!lane) return
     const observer = new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width
+      const sceneHeight = Math.min(460, 380 + Math.max(0, width - 1920) / 8)
       // Keep the reef at its original scale; wider screens reveal more water.
       setMeasuredColumns(
         Math.min(
           panoramaColumns,
-          Math.max(minimumColumns, Math.round(((entry.contentRect.width / 380) * 96) / 2) * 2),
+          Math.max(minimumColumns, Math.round(((width / sceneHeight) * 96) / 2) * 2),
         ),
       )
     })
@@ -103,6 +105,7 @@ export default function Aquarium({ text }: { text: Translation }) {
       const output = ctx.createImageData(canvas.width, canvas.height)
       const pixels = output.data
       pixels.fill(255)
+      const previousScene = new Uint8ClampedArray(rows * columns * 4).fill(255)
       const bloom = document.createElement('canvas')
       bloom.width = canvas.width / 4
       bloom.height = canvas.height / 4
@@ -179,13 +182,14 @@ export default function Aquarium({ text }: { text: Translation }) {
               worker.postMessage({ type: 'frame', scene: copy }, [copy.buffer])
             }
           } else {
-            rasterize(scene, atlas, output, columns)
+            rasterize(scene, atlas, output, columns, previousScene)
             ctx.putImageData(output, 0, 0)
+            glow.clearRect(0, 0, bloom.width, bloom.height)
+            glow.filter = 'blur(1px)'
             glow.drawImage(ctx.canvas, 0, 0, bloom.width, bloom.height)
             ctx.save()
             ctx.globalCompositeOperation = 'lighter'
             ctx.globalAlpha = 0.65
-            ctx.filter = 'blur(4px)'
             ctx.drawImage(bloom, 0, 0, output.width, output.height)
             ctx.restore()
           }

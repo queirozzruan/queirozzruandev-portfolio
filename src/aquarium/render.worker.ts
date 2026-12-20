@@ -17,14 +17,16 @@ self.onmessage = (event: MessageEvent<Message>) => {
     if (!ctx || !glow) throw new Error('Could not create aquarium worker canvas')
     const output = ctx.createImageData(width, height)
     output.data.fill(255)
+    const previousScene = new Uint8ClampedArray(columns * 64 * 4).fill(255)
     render = (scene) => {
-      rasterize(scene, atlas, output, columns)
+      rasterize(scene, atlas, output, columns, previousScene)
       ctx.putImageData(output, 0, 0)
+      glow.clearRect(0, 0, bloom.width, bloom.height)
+      glow.filter = 'blur(1px)'
       glow.drawImage(canvas, 0, 0, bloom.width, bloom.height)
       ctx.save()
       ctx.globalCompositeOperation = 'lighter'
       ctx.globalAlpha = 0.65
-      ctx.filter = 'blur(4px)'
       ctx.drawImage(bloom, 0, 0, width, height)
       ctx.restore()
       const bitmap = canvas.transferToImageBitmap()
