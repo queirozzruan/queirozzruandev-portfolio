@@ -380,7 +380,7 @@ footer {
   outline-offset: 3px;
 }
 
-.experience-disclosure summary {
+.more-details summary {
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -390,17 +390,17 @@ footer {
   list-style: none;
   cursor: pointer;
 }
-.experience-disclosure summary::-webkit-details-marker {
+.more-details summary::-webkit-details-marker {
   display: none;
 }
-.experience-disclosure summary:hover {
+.more-details summary:hover {
   color: #f2f2f2;
 }
-.experience-disclosure summary:focus-visible {
+.more-details summary:focus-visible {
   outline: 1px solid #a8dcc5;
   outline-offset: 4px;
 }
-.experience-disclosure summary svg {
+.more-details summary svg {
   width: 16px;
   height: 16px;
   fill: none;
@@ -410,18 +410,18 @@ footer {
 .when-open {
   display: none;
 }
-.experience-disclosure[open] .when-open {
+.more-details[open] .when-open {
   display: inline;
 }
-.experience-disclosure[open] .when-closed {
+.more-details[open] .when-closed {
   display: none;
 }
-.experience-disclosure[open] summary svg {
+.more-details[open] summary svg {
   transform: rotate(180deg);
 }
 .timeline {
   list-style: none;
-  margin: 26px 0 0 4px;
+  margin: 0 0 0 4px;
   padding: 0 0 0 25px;
   border-left: 1px solid #303030;
 }
@@ -586,4 +586,11 @@ footer {
 }
 .contribution-caption a {
   color: inherit;
+}
+
+.more-details {
+  margin-top: 20px;
+}
+.more-details-content {
+  margin-top: 24px;
 }

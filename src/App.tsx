@@ -7,6 +7,7 @@ import BackloggdLink from './components/BackloggdLink'
 import ExperienceTimeline from './components/ExperienceTimeline'
 import TechnologyLinks from './components/TechnologyLinks'
 import ContributionCalendar from './components/ContributionCalendar'
+import ProjectList from './components/ProjectList'
 
 function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -97,19 +98,7 @@ function App() {
         <section id="projetos" className="text-section">
           <h2>{t.projects}</h2>
           <div>
-            <div className="project-list">
-              {t.projectEntries.map((project) => (
-                <article className="project" key={project.url}>
-                  <h3>
-                    <a href={project.url} target="_blank" rel="noreferrer">
-                      {project.name} ↗
-                    </a>
-                  </h3>
-                  <p>{project.description}</p>
-                  <TechnologyLinks names={project.tools} />
-                </article>
-              ))}
-            </div>
+            <ProjectList text={t} />
             <ContributionCalendar text={t} language={language} />
           </div>
         </section>

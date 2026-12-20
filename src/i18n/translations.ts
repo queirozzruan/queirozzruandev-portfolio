@@ -47,8 +47,8 @@ export const translations = {
     personalText:
       'Fora do código, gosto de academia e videogames. Se quiser saber o que ando jogando, veja meu',
     stackTitle: 'Tecnologias e ferramentas',
-    showJourney: 'Ver trajetória',
-    hideJourney: 'Recolher trajetória',
+    showMore: 'Ver mais',
+    showLess: 'Ver menos',
     experienceEntries: [
       {
         organization: 'Bem-te-vi',
@@ -147,8 +147,8 @@ export const translations = {
     personalText:
       'Outside of coding, I enjoy the gym and video games. To see what I’m playing, visit my',
     stackTitle: 'Technologies & tools',
-    showJourney: 'View journey',
-    hideJourney: 'Collapse journey',
+    showMore: 'See more',
+    showLess: 'See less',
     experienceEntries: [
       {
         organization: 'Bem-te-vi',
