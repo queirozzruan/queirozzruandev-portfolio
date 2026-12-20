@@ -18,7 +18,7 @@ export const translations = {
       'Gosto de explorar a criatividade e transformar ideias em apps que resolvem problemas reais, inclusive os meus.',
     personalText:
       'Fora do código, gosto de academia e videogames. Se quiser saber o que ando jogando, veja meu',
-    stackTitle: 'Tech stack',
+    stackTitle: 'Tecnologias e ferramentas',
     showJourney: 'Ver trajetória',
     hideJourney: 'Recolher trajetória',
     experienceEntries: [
@@ -90,7 +90,7 @@ export const translations = {
       'I enjoy exploring my creativity and turning ideas into apps that solve real problems, including my own.',
     personalText:
       'Outside of coding, I enjoy the gym and video games. To see what I’m playing, visit my',
-    stackTitle: 'Tech stack',
+    stackTitle: 'Technologies & tools',
     showJourney: 'View journey',
     hideJourney: 'Collapse journey',
     experienceEntries: [

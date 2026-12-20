@@ -1,4 +1,12 @@
 export const technologies = {
+  Codex: {
+    icon: 'codex.svg',
+    docs: 'https://github.com/openai/codex#readme',
+  },
+  'Claude Code': {
+    icon: 'claude.svg',
+    docs: 'https://code.claude.com/docs/en/overview',
+  },
   TypeScript: {
     icon: 'simple-icons-typescript.svg',
     docs: 'https://www.typescriptlang.org/docs/',

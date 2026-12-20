@@ -77,6 +77,22 @@ function App() {
 
         <Aquarium text={t} />
 
+        <section id="stack" className="text-section">
+          <h2>{t.stackTitle}</h2>
+          <TechnologyLinks
+            names={[
+              'TypeScript',
+              'Node.js',
+              'React',
+              'React Native',
+              'Flutter',
+              'PostgreSQL',
+              'Codex',
+              'Claude Code',
+            ]}
+          />
+        </section>
+
         <section id="projetos" className="text-section">
           <h2>{t.projects}</h2>
           <div className="project-list">
@@ -99,13 +115,6 @@ function App() {
         <section id="experiencia" className="text-section">
           <h2>{t.experience}</h2>
           <ExperienceTimeline text={t} />
-        </section>
-
-        <section id="stack" className="text-section">
-          <h2>{t.stackTitle}</h2>
-          <TechnologyLinks
-            names={['TypeScript', 'Node.js', 'React', 'React Native', 'Flutter', 'PostgreSQL']}
-          />
         </section>
 
         <hr />
