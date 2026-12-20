@@ -4,6 +4,7 @@ import type { Language } from './i18n/translations'
 import Aquarium from './components/Aquarium'
 import SocialLinks from './components/SocialLinks'
 import BackloggdLink from './components/BackloggdLink'
+import ExperienceTimeline from './components/ExperienceTimeline'
 
 function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -96,7 +97,7 @@ function App() {
 
         <section id="experiencia" className="text-section">
           <h2>{t.experience}</h2>
-          <p>{t.experienceText}</p>
+          <ExperienceTimeline text={t} />
         </section>
 
         <section id="stack" className="text-section">
