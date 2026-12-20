@@ -1,4 +1,11 @@
 export const technologies = {
+  Electron: { icon: 'electron.svg', docs: 'https://www.electronjs.org/docs/latest/' },
+  JavaScript: {
+    icon: 'javascript.svg',
+    docs: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+  },
+  HTML: { icon: 'html5.svg', docs: 'https://developer.mozilla.org/en-US/docs/Web/HTML' },
+  'Tailwind CSS': { icon: 'tailwindcss.svg', docs: 'https://tailwindcss.com/docs' },
   Codex: {
     icon: 'codex.svg',
     docs: 'https://github.com/openai/codex#readme',

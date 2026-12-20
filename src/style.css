@@ -485,3 +485,105 @@ footer {
   margin-top: 16px;
   font-size: 13px;
 }
+
+.project-list {
+  display: grid;
+  gap: 27px;
+}
+.contribution-calendar {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid #242424;
+  min-width: 0;
+}
+#projetos > div {
+  min-width: 0;
+}
+.contribution-heading,
+.contribution-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.contribution-heading h3 {
+  margin: 0;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 500;
+}
+.contribution-heading > span,
+.contribution-caption {
+  color: #929292;
+  font-size: 10px;
+}
+.contribution-scroll {
+  overflow-x: auto;
+  margin: 14px 0;
+}
+.contribution-grid {
+  display: flex;
+  gap: 3px;
+  width: max-content;
+}
+.contribution-week {
+  display: grid;
+  grid-template-rows: repeat(7, 9px);
+  gap: 3px;
+}
+.contribution-cell {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #161b22;
+}
+.contribution-empty {
+  background: transparent;
+}
+.contribution-level-0 {
+  background: #161b22;
+}
+.contribution-level-1 {
+  background: #0e4429;
+}
+.contribution-level-2 {
+  background: #006d32;
+}
+.contribution-level-3 {
+  background: #26a641;
+}
+.contribution-level-4 {
+  background: #39d353;
+}
+.contribution-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 12px;
+  color: #929292;
+  font-size: 10px;
+}
+.calendar-status {
+  margin: 16px 0 !important;
+  color: #929292;
+  font-size: 12px !important;
+}
+.calendar-status button {
+  background: none;
+  border: 0;
+  color: #ccc;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+.project .technology-links {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.contribution-caption a {
+  color: inherit;
+}

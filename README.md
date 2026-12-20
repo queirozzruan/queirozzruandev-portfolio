@@ -41,3 +41,10 @@ Use `npm run format` para aplicar a formatação do Prettier.
 O projeto segue trunk-based development, com a `main` sempre funcional.
 Faça mudanças pequenas, valide-as e use Conventional Commits, como
 `feat: adicionar projeto`, `fix: corrigir navegacao` e `refactor: organizar componente`.
+
+## Contribuições do GitHub
+
+O calendário busca os últimos 12 meses na API pública
+[GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api).
+Atualiza ao abrir o site, a cada cinco minutos com a aba visível e ao retornar à aba.
+O provedor pode manter dados em cache por até uma hora. Nenhum token é enviado ao navegador.

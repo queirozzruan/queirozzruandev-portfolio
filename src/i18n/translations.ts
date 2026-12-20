@@ -8,9 +8,37 @@ export const translations = {
     experience: 'Experiência',
     projects: 'Projetos',
     contact: 'Contato',
-    portfolioProject: 'Portfólio pessoal',
-    portfolioDescription:
-      'Portfólio bilíngue com aquário em ASCII. Integração da cena do ASCII Lab e criação de um betta procedural no Canvas.',
+    projectEntries: [
+      {
+        name: 'Vyu',
+        url: 'https://github.com/queirozzruan/Vyu',
+        description:
+          'Leitor desktop de mangás e HQs em PDF, CBZ e CBR. Biblioteca local e preferências de leitura, construídas com Electron e TypeScript.',
+        tools: ['Electron', 'TypeScript'] satisfies TechnologyName[],
+      },
+      {
+        name: 'Portfólio pessoal',
+        url: 'https://github.com/queirozzruan/queirozzruandev-portfolio',
+        description: 'Meu espaço na web para compartilhar projetos e um pouco sobre mim.',
+        tools: ['React', 'TypeScript'] satisfies TechnologyName[],
+      },
+      {
+        name: 'timetostudy',
+        url: 'https://github.com/queirozzruan/timetostudy-pomo',
+        description:
+          'Pomodoro minimalista que criei para minhas sessões de estudo, com períodos de foco, pausas e lista de tarefas.',
+        tools: ['JavaScript', 'HTML', 'Tailwind CSS'] satisfies TechnologyName[],
+      },
+    ],
+    contributions: 'Atividade no GitHub',
+    contributionCount: 'contribuições nos últimos 12 meses',
+    calendarLoading: 'Carregando contribuições…',
+    calendarError: 'Não foi possível atualizar as contribuições.',
+    calendarRetry: 'Tentar novamente',
+    calendarAutomatic: 'Atualização automática',
+    less: 'Menos',
+    more: 'Mais',
+    viewGitHub: 'Ver no GitHub',
     hello: 'Olá, eu sou',
     role: 'Desenvolvedor fullstack e mobile.',
     aboutTitle: 'Sobre mim',
@@ -80,9 +108,37 @@ export const translations = {
     experience: 'Experience',
     projects: 'Projects',
     contact: 'Contact',
-    portfolioProject: 'Personal portfolio',
-    portfolioDescription:
-      'Bilingual portfolio with an ASCII aquarium. Integrating the ASCII Lab scene and creating a procedural betta in Canvas.',
+    projectEntries: [
+      {
+        name: 'Vyu',
+        url: 'https://github.com/queirozzruan/Vyu',
+        description:
+          'Desktop manga and comic reader for PDF, CBZ, and CBR files, with a local library and reading preferences. Built with Electron and TypeScript.',
+        tools: ['Electron', 'TypeScript'] satisfies TechnologyName[],
+      },
+      {
+        name: 'Personal portfolio',
+        url: 'https://github.com/queirozzruan/queirozzruandev-portfolio',
+        description: 'My space on the web to share projects and a little about myself.',
+        tools: ['React', 'TypeScript'] satisfies TechnologyName[],
+      },
+      {
+        name: 'timetostudy',
+        url: 'https://github.com/queirozzruan/timetostudy-pomo',
+        description:
+          'A minimal Pomodoro timer I built for my study sessions, with focus periods, breaks, and a task list.',
+        tools: ['JavaScript', 'HTML', 'Tailwind CSS'] satisfies TechnologyName[],
+      },
+    ],
+    contributions: 'GitHub activity',
+    contributionCount: 'contributions in the last 12 months',
+    calendarLoading: 'Loading contributions…',
+    calendarError: 'Could not refresh contributions.',
+    calendarRetry: 'Try again',
+    calendarAutomatic: 'Updates automatically',
+    less: 'Less',
+    more: 'More',
+    viewGitHub: 'View on GitHub',
     hello: 'Hi, I’m',
     role: 'Fullstack & mobile developer.',
     aboutTitle: 'About me',
