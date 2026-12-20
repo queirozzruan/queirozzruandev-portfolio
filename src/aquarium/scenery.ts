@@ -1,13 +1,25 @@
 // Extend the original reef with quieter silhouettes at two different depths.
-export function paintScenery(scene: Uint8ClampedArray, columns: number, rows: number, time: number) {
+export function paintScenery(
+  scene: Uint8ClampedArray,
+  columns: number,
+  rows: number,
+  time: number,
+) {
   const border = (columns - 192) / 2
   if (border < 2) return
-  const current = time * Math.PI * 2 / 22
+  const current = (time * Math.PI * 2) / 22
 
   function cell(x: number, y: number, glyph: string, light: number, coral = false) {
     const col = Math.round(x)
     const row = Math.round(y)
-    if (col < 0 || col >= columns || row < 0 || row >= rows || (col >= border && col < columns - border)) return
+    if (
+      col < 0 ||
+      col >= columns ||
+      row < 0 ||
+      row >= rows ||
+      (col >= border && col < columns - border)
+    )
+      return
     const offset = (row * columns + col) * 4
     const ink = coral
       ? (Math.round(23 * light) << 11) | (Math.round(18 * light) << 5) | Math.round(20 * light)
@@ -23,7 +35,7 @@ export function paintScenery(scene: Uint8ClampedArray, columns: number, rows: nu
       for (let y = Math.ceil(top); y <= floor; y++) {
         const grain = Math.sin(x * 127.1 + y * 311.7)
         const ridge = y - top < 1.3
-        const shade = light * (ridge ? 1 : 0.25 + 0.3 * (grain + 1) / 2)
+        const shade = light * (ridge ? 1 : 0.25 + (0.3 * (grain + 1)) / 2)
         cell(cx + x, y, ridge ? '_' : grain > 0.4 ? ':' : '.', shade)
       }
     }
@@ -71,7 +83,13 @@ export function paintScenery(scene: Uint8ClampedArray, columns: number, rows: nu
       for (let step = 0; step <= height; step += 0.5) {
         const reach = step / height
         const x = coralRoot + branch * reach * 3 + Math.sin(current + side) * reach
-        cell(x, 54 - step, reach > 0.95 ? '*' : branch === 0 ? '|' : branch > 0 ? '/' : '\\', 0.22 + reach * 0.17, true)
+        cell(
+          x,
+          54 - step,
+          reach > 0.95 ? '*' : branch === 0 ? '|' : branch > 0 ? '/' : '\\',
+          0.22 + reach * 0.17,
+          true,
+        )
         if (step > 3 && Math.floor(step * 2) % 6 === 0) {
           cell(x + Math.sign(branch || 1) * 1.5, 53 - step, '.', 0.3, true)
         }

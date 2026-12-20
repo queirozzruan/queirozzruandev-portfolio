@@ -16,7 +16,7 @@ const seconds = 22
 function paintBubbles(scene: Uint8ClampedArray, columns: number, time: number) {
   for (let i = 0; i < 11; i++) {
     const near = i % 3 === 0
-    const phase = (time / seconds * (near ? 2 : 1) + i * 0.382) % 1
+    const phase = ((time / seconds) * (near ? 2 : 1) + i * 0.382) % 1
     const drift = Math.sin(phase * Math.PI * 3 + i) * (near ? 2 : 1)
     const col = Math.round((near ? 0.2 : 0.8) * columns + drift + phase * 5 + 2 * Math.sin(i * 2))
     const row = Math.round((near ? 51 : 43) - phase * 40)
@@ -40,7 +40,9 @@ export default function Aquarium({ text }: { text: Translation }) {
     if (!lane) return
     const observer = new ResizeObserver(([entry]) => {
       // Keep the reef at its original scale; wider screens reveal more water.
-      setColumns(Math.max(sourceColumns, Math.round(entry.contentRect.width / 380 * 96 / 2) * 2))
+      setColumns(
+        Math.max(sourceColumns, Math.round(((entry.contentRect.width / 380) * 96) / 2) * 2),
+      )
     })
     observer.observe(lane)
     return () => observer.disconnect()
@@ -99,14 +101,18 @@ export default function Aquarium({ text }: { text: Translation }) {
       let painted = -1
       function tick(now: number) {
         if (stop.signal.aborted || !ctx) return
-        const frame = Math.floor(elapsed * fps / 1000) % (seconds * fps)
+        const frame = Math.floor((elapsed * fps) / 1000) % (seconds * fps)
         const second = Math.floor(frame / fps)
         const page = pages.get(second)
         if (!page) void preload(second)
         if (!motion.matches && !document.hidden) void preload((second + 1) % seconds)
         // A sliding cache holds at most three decoded seconds, rather than the full lap.
         for (const cachedSecond of pages.keys()) {
-          if (cachedSecond !== second && cachedSecond !== (second + 1) % seconds && cachedSecond !== (second + seconds - 1) % seconds) {
+          if (
+            cachedSecond !== second &&
+            cachedSecond !== (second + 1) % seconds &&
+            cachedSecond !== (second + seconds - 1) % seconds
+          ) {
             pages.delete(cachedSecond)
           }
         }
@@ -117,7 +123,10 @@ export default function Aquarium({ text }: { text: Translation }) {
           const border = (columns - sourceColumns) / 2
           for (let row = 0; row < rows; row++) {
             const source = sourceFrame + row * sourceColumns * 4
-            scene.set(page.subarray(source, source + sourceColumns * 4), (row * columns + border) * 4)
+            scene.set(
+              page.subarray(source, source + sourceColumns * 4),
+              (row * columns + border) * 4,
+            )
           }
           paintBubbles(scene, columns, frame / fps)
           paintBetta(scene, columns, frame / fps)
@@ -126,9 +135,9 @@ export default function Aquarium({ text }: { text: Translation }) {
             for (let col = 0; col < columns; col++, offset += 4) {
               const glyph = scene[offset]
               const ink = scene[offset + 1] * 256 + scene[offset + 2]
-              const red = (ink >> 11) * 255 / 31
-              const green = ((ink >> 5) & 63) * 255 / 63
-              const blue = (ink & 31) * 255 / 31
+              const red = ((ink >> 11) * 255) / 31
+              const green = (((ink >> 5) & 63) * 255) / 63
+              const blue = ((ink & 31) * 255) / 31
               for (let y = 0; y < cellHeight; y++) {
                 let dest = ((row * cellHeight + y) * output.width + col * cellWidth) * 4
                 let mask = (y * 96 + glyph) * cellWidth * 4
@@ -151,7 +160,8 @@ export default function Aquarium({ text }: { text: Translation }) {
           ctx.restore()
           painted = frame
         }
-        if (page && !motion.matches && !document.hidden && lastTime) elapsed += Math.min(now - lastTime, 100)
+        if (page && !motion.matches && !document.hidden && lastTime)
+          elapsed += Math.min(now - lastTime, 100)
         lastTime = now
         if (!document.hidden && !motion.matches) request = requestAnimationFrame(tick)
       }
@@ -181,11 +191,18 @@ export default function Aquarium({ text }: { text: Translation }) {
   return (
     <figure className="ascii-study">
       <div className="swim-lane">
-        <canvas ref={canvasRef} width={columns * cellWidth} height={rows * cellHeight}
-          role="img" aria-label={text.scene} />
+        <canvas
+          ref={canvasRef}
+          width={columns * cellWidth}
+          height={rows * cellHeight}
+          role="img"
+          aria-label={text.scene}
+        />
       </div>
       <figcaption>
-        <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/01-clownfish/clownfish.py">{text.credit}</a>
+        <a href="https://github.com/sapozhkov/ascii-lab-public/blob/main/01-clownfish/clownfish.py">
+          {text.credit}
+        </a>
       </figcaption>
     </figure>
   )

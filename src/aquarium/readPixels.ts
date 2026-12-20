@@ -1,6 +1,11 @@
 const directory = import.meta.env.BASE_URL + 'clownfish/lap/'
 
-export async function readPixels(file: string, signal: AbortSignal, width?: number, height?: number) {
+export async function readPixels(
+  file: string,
+  signal: AbortSignal,
+  width?: number,
+  height?: number,
+) {
   const response = await fetch(directory + file, { signal })
   if (!response.ok) throw new Error(file)
   const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none' })
@@ -16,4 +21,3 @@ export async function readPixels(file: string, signal: AbortSignal, width?: numb
     image.close()
   }
 }
-

@@ -28,7 +28,9 @@ function App() {
   return (
     <div className="page" id="inicio">
       <header className="site-header">
-        <a className="home-link" href="#inicio">rq.</a>
+        <a className="home-link" href="#inicio">
+          rq.
+        </a>
         <div className="header-actions">
           <nav aria-label={t.navigation}>
             <a href="#projetos">{t.projects}</a>
@@ -50,11 +52,15 @@ function App() {
         <div className="intro">
           <div>
             <p className="kicker">{t.hello}</p>
-            <h1>Ruan Queiroz<span className="period">.</span></h1>
+            <h1>
+              Ruan Queiroz<span className="period">.</span>
+            </h1>
             <p className="subtitle">{t.role}</p>
             <div className="intro-links">
               <SocialLinks label={t.findMe} />
-              <a className="email-link" href="mailto:ruanqueirozdev@gmail.com">ruanqueirozdev@gmail.com</a>
+              <a className="email-link" href="mailto:ruanqueirozdev@gmail.com">
+                ruanqueirozdev@gmail.com
+              </a>
             </div>
           </div>
           <section id="sobre" className="intro-about" aria-labelledby="about-title">
@@ -65,12 +71,19 @@ function App() {
 
         <Aquarium text={t} />
 
-
         <section id="projetos" className="text-section">
           <h2>{t.projects}</h2>
           <div className="project-list">
             <article className="project">
-              <h3><a href="https://github.com/queirozzruan/queirozzruandev-portfolio" target="_blank" rel="noreferrer">{t.portfolioProject} ↗</a></h3>
+              <h3>
+                <a
+                  href="https://github.com/queirozzruan/queirozzruandev-portfolio"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.portfolioProject} ↗
+                </a>
+              </h3>
               <p>{t.portfolioDescription}</p>
               <p className="project-tools">React · TypeScript · Canvas</p>
             </article>
@@ -84,7 +97,11 @@ function App() {
 
         <section id="stack" className="text-section">
           <h2>{t.stackTitle}</h2>
-          <p>{t.stackStart} <span className="highlight">React</span>, <span className="highlight">TypeScript</span> {t.and} <span className="highlight">Vite</span>. {t.stackEnd}</p>
+          <p>
+            {t.stackStart} <span className="highlight">React</span>,{' '}
+            <span className="highlight">TypeScript</span> {t.and}{' '}
+            <span className="highlight">Vite</span>. {t.stackEnd}
+          </p>
         </section>
 
         <hr />
@@ -92,7 +109,9 @@ function App() {
           <span>{t.findMe}</span>
           <div className="footer-links">
             <SocialLinks label={t.findMe} />
-            <a className="email-link" href="mailto:ruanqueirozdev@gmail.com">ruanqueirozdev@gmail.com</a>
+            <a className="email-link" href="mailto:ruanqueirozdev@gmail.com">
+              ruanqueirozdev@gmail.com
+            </a>
           </div>
         </footer>
       </main>
