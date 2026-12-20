@@ -3,6 +3,7 @@ import { translations } from './i18n/translations'
 import type { Language } from './i18n/translations'
 import Aquarium from './components/Aquarium'
 import SocialLinks from './components/SocialLinks'
+import BackloggdLink from './components/BackloggdLink'
 
 function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -66,6 +67,9 @@ function App() {
           <section id="sobre" className="intro-about" aria-labelledby="about-title">
             <h2 id="about-title">{t.aboutTitle}</h2>
             <p>{t.aboutText}</p>
+            <p>
+              {t.personalText} <BackloggdLink />.
+            </p>
           </section>
         </div>
 
