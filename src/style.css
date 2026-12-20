@@ -81,10 +81,70 @@ main > :not(.ascii-study),
   font-size: 12px;
 }
 .home-link {
-  color: #f2f2f2;
-  font-size: 16px;
-  font-weight: 700;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid #444;
+  background: #0b0b0b;
+  color: #e8e8e8;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1;
   text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.brand-letters {
+  position: relative;
+  z-index: 1;
+  letter-spacing: -0.06em;
+  padding-right: 1px;
+}
+.home-link::before {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+}
+.home-link::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  background: linear-gradient(110deg, transparent 35%, rgb(168 220 197 / 14%) 50%, transparent 65%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.home-link:hover,
+.home-link:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.home-link:hover::after,
+.home-link:focus-visible::after {
+  animation: monogram-shine 0.55s ease-out;
+}
+@keyframes monogram-shine {
+  to {
+    transform: translateX(110%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-link {
+    transition: none;
+  }
+  .home-link:hover::after,
+  .home-link:focus-visible::after {
+    animation: none;
+  }
 }
 .site-header nav {
   display: flex;

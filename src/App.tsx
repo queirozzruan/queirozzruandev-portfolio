@@ -38,8 +38,10 @@ function App() {
   return (
     <div className="page" id="inicio">
       <header className="site-header">
-        <a className="home-link" href="#inicio">
-          rq.
+        <a className="home-link" href="#inicio" aria-label={t.home}>
+          <span className="brand-letters" aria-hidden="true">
+            rq
+          </span>
         </a>
         <div className="header-actions">
           <nav aria-label={t.navigation}>

@@ -3,6 +3,7 @@ import type { TechnologyName } from '../technologies'
 export const translations = {
   'pt-BR': {
     navigation: 'Navegação principal',
+    home: 'Ruan Queiroz, início',
     switchLanguage: 'Mudar para inglês dos EUA',
     about: 'Sobre',
     experience: 'Experiência',
@@ -105,6 +106,7 @@ export const translations = {
   },
   'en-US': {
     navigation: 'Main navigation',
+    home: 'Ruan Queiroz, home',
     switchLanguage: 'Switch to Brazilian Portuguese',
     about: 'About',
     experience: 'Experience',
