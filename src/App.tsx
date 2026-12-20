@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { translations } from './translations'
-import type { Language } from './translations'
-import Clownfish from './Clownfish'
-import SocialLinks from './SocialLinks'
+import { translations } from './i18n/translations'
+import type { Language } from './i18n/translations'
+import Aquarium from './components/Aquarium'
+import SocialLinks from './components/SocialLinks'
 
 function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -63,7 +63,7 @@ function App() {
           </section>
         </div>
 
-        <Clownfish text={t} />
+        <Aquarium text={t} />
 
 
         <section id="projetos" className="text-section">

@@ -1,10 +1,10 @@
-import type { Translation } from './translations'
+import type { Translation } from '../i18n/translations'
 import { useEffect, useRef, useState } from 'react'
 
-import { paintScenery } from './aquariumScenery'
-import { paintBetta } from './betta'
+import { paintScenery } from '../aquarium/scenery'
+import { paintBetta } from '../aquarium/betta'
 
-const directory = import.meta.env.BASE_URL + 'clownfish/lap/'
+import { readPixels } from '../aquarium/readPixels'
 const sourceColumns = 192
 const rows = 64
 const cellWidth = 8
@@ -31,20 +31,7 @@ function paintBubbles(scene: Uint8ClampedArray, columns: number, time: number) {
   }
 }
 
-async function readPixels(file: string, signal: AbortSignal, width?: number, height?: number) {
-  const response = await fetch(directory + file, { signal })
-  if (!response.ok) throw new Error(file)
-  const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none' })
-  const surface = document.createElement('canvas')
-  surface.width = width ?? image.width
-  surface.height = height ?? image.height
-  const ctx = surface.getContext('2d')!
-  ctx.drawImage(image, 0, 0, surface.width, surface.height)
-  image.close()
-  return ctx.getImageData(0, 0, surface.width, surface.height).data
-}
-
-export default function Clownfish({ text }: { text: Translation }) {
+export default function Aquarium({ text }: { text: Translation }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [columns, setColumns] = useState(sourceColumns)
 
