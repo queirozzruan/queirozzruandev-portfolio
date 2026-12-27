@@ -814,6 +814,9 @@ a:focus-visible {
   .ascii-study figcaption {
     width: min(100% - 64px, 1000px);
   }
+  .site-header {
+    padding-inline: max(32px, calc((100vw - 1000px) / 2));
+  }
   .intro-about p,
   .subtitle,
   .text-section p {
